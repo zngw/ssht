@@ -164,6 +164,8 @@ func templateFuncs() template.FuncMap {
 				return "已连接"
 			case "connecting":
 				return "连接中"
+			case "reconnecting":
+				return "重连中"
 			case "error":
 				return "连接失败"
 			default:

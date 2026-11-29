@@ -88,6 +88,7 @@ button.block { width: 100%; }
 .status.st-connected { background: #ecfdf5; color: #047857; }
 .status.st-error { background: #fef2f2; color: #b91c1c; }
 .status.st-connecting { background: #fffbeb; color: #b45309; }
+.status.st-reconnecting { background: #fff7ed; color: #c2410c; }
 
 .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
 .alert.ok { background: #ecfdf5; color: #047857; }

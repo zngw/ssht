@@ -59,7 +59,7 @@
       <td>{{.AuthLabel $.KeyNames}}</td>
       <td><span id="st-{{.ID}}" class="status st-{{.Status}}" title="{{.StatusErr}}">{{statusText .Status}}</span></td>
       <td class="ops">
-        {{if eq .Status "connected"}}
+        {{if or (eq .Status "connected") (eq .Status "connecting") (eq .Status "reconnecting")}}
         <form method="post" action="/forward/disconnect" class="inline"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="tag_filter" value="{{$.SelectedTag}}"><button>断开</button></form>
         {{else}}
         <form method="post" action="/forward/connect" class="inline"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="tag_filter" value="{{$.SelectedTag}}"><button class="primary">连接</button></form>
@@ -96,7 +96,8 @@ function pollStatus(){
       var el=document.getElementById('st-'+s.id);
       if(!el)return;
       el.className='status st-'+s.status;
-      var text={connected:'已连接',connecting:'连接中',error:'连接失败',disconnected:'未连接'}[s.status]||'未连接';
+      var text={connected:'已连接',connecting:'连接中',reconnecting:'重连中',error:'连接失败',disconnected:'未连接'}[s.status]||'未连接';
+      if(s.status==='reconnecting'&&s.attempt>0)text+=' (第'+s.attempt+'次)';
       if(s.conns>0)text+=' ('+s.conns+' 活动连接)';
       el.textContent=text;
       el.title=s.err||'';
